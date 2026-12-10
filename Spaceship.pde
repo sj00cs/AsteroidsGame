@@ -57,63 +57,85 @@ class Spaceship extends Floater
     flameTimer = 0;
   }
 
-  public void show()
+ 
+public void show()
+{
+  float dRadians = (float)(myPointDirection * (Math.PI / 180));
+  translate((float)myCenterX, (float)myCenterY);
+  rotate(dRadians);
+
+  // Engine flames
+  if (flameTimer > 0)
   {
-    float dRadians = (float)(myPointDirection * (Math.PI / 180));
-    translate((float)myCenterX, (float)myCenterY);
-    rotate(dRadians);
-
-    if (flameTimer > 0)
-    {
-      float len = (float)(Math.random() * 8);
-      noStroke();
-      fill(255, 90, 0);
-      triangle(-15, -5, -32 - len, 0, -15, 5);
-      fill(255, 190, 0);
-      triangle(-15, -3, -25 - len / 2, 0, -15, 3);
-      fill(255, 255, 220);
-      triangle(-15, -1.5, -20, 0, -15, 1.5);
-      flameTimer--;
-    }
-
-    stroke(140, 10, 10);
-    strokeWeight(1);
-    fill(215, 30, 30);
-    quad(2, -6, -6, -14, -14, -14, -10, -6);
-    quad(2, 6, -6, 14, -14, 14, -10, 6);
-
-
-    fill(90);
-    stroke(50);
-    rect(-16, -4, 4, 8);
-
-    stroke(170);
-    fill(myColor);
-    beginShape();
-    vertex(-12, -6);
-    vertex(6, -6);
-    vertex(14, -3.5);
-    vertex(20, 0);
-    vertex(14, 3.5);
-    vertex(6, 6);
-    vertex(-12, 6);
-    endShape(CLOSE);
+    float len = (float)(Math.random() * 10);
 
     noStroke();
-    fill(215, 30, 30);
-    triangle(14, -3.5, 20, 0, 14, 3.5);
-    rect(-7, -6, 2, 12);
 
-    stroke(60, 70, 90);
-    strokeWeight(1.5);
-    fill(80, 180, 255);
-    ellipse(5, 0, 7, 7);
-    noStroke();
-    fill(255, 255, 255, 200);
-    ellipse(3.8, -1.3, 2.2, 2.2);
-    strokeWeight(1);
+    // Outer orange flame
+    fill(255, 80, 20);
+    triangle(-15, -5, -32 - len, 0, -15, 5);
 
-    rotate(-1 * dRadians);
-    translate(-1 * (float)myCenterX, -1 * (float)myCenterY);
+    // Inner yellow flame
+    fill(255, 200, 20);
+    triangle(-15, -3, -25 - len / 2, 0, -15, 3);
+
+    // White hot center
+    fill(255, 255, 220);
+    triangle(-15, -1.5, -20, 0, -15, 1.5);
+
+    flameTimer--;
   }
+
+  // Wings - dark purple
+  stroke(130, 50, 220);
+  strokeWeight(1.5);
+  fill(65, 25, 120);
+  quad(2, -6, -6, -16, -17, -16, -10, -6);
+  quad(2, 6, -6, 16, -17, 16, -10, 6);
+
+  // Main spaceship body
+  stroke(30, 220, 255);
+  strokeWeight(1.5);
+  fill(35, 35, 65);
+
+  beginShape();
+  vertex(-15, -6);
+  vertex(5, -8);
+  vertex(15, -4);
+  vertex(23, 0);
+  vertex(15, 4);
+  vertex(5, 8);
+  vertex(-15, 6);
+  endShape(CLOSE);
+
+  // Neon cyan nose
+  noStroke();
+  fill(0, 220, 255);
+  triangle(15, -4, 23, 0, 15, 4);
+
+  // Side armor
+  fill(150, 50, 255);
+  rect(-9, -6, 3, 12);
+
+  // Cockpit outline
+  stroke(0, 255, 255);
+  strokeWeight(1.5);
+  fill(0, 100, 180);
+  ellipse(5, 0, 9, 9);
+
+  // Cockpit reflection
+  noStroke();
+  fill(180, 255, 255);
+  ellipse(3, -2, 3, 3);
+
+  // Neon wing lights
+  fill(0, 255, 220);
+  ellipse(-7, -12, 3, 3);
+  ellipse(-7, 12, 3, 3);
+
+  // Restore original coordinates
+  rotate(-1 * dRadians);
+  translate(-1 * (float)myCenterX, -1 * (float)myCenterY);
+}
+
 }
